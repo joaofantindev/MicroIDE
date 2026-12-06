@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRON AI IDE - RGB EDITION</title>
+</head>
+<style>
+/* Reset básico e fontes mono */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+    background-color: #050505;
+    color: #00ff66; /* Verde como base principal */
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Linhas de contorno estilo Tron com tom azulado/ciano de grade */
+header, aside, .code-editor, .terminal {
+    border: 1px solid #0055ff;
+}
+
+/* Header */
+.ide-header {
+    background-color: #0d0d0d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    height: 45px;
+    border-bottom: 2px solid #00ff66;
+    box-shadow: 0 0 15px rgba(0, 255, 102, 0.3);
+}
+
+.logo {
+    font-weight: bold;
+    text-shadow: 0 0 5px #00ff66;
+}
+
+/* Detalhe RGB no texto do Logo */
+.rgb-text {
+    color: #ff0055;
+    text-shadow: 0 0 5px #ff0055, 0 0 10px #0055ff;
+}
+
+.btn-run {
+    background-color: #050505;
+    color: #00ff66;
+    border: 1px solid #00ff66;
+    padding: 3px 15px;
+    cursor: pointer;
+    font-weight: bold;
+    text-shadow: 0 0 2px #00ff66;
+    transition: all 0.2s ease;
+}
+
+.btn-run:hover {
+    background-color: #ff0055;
+    color: #ffffff;
+    border-color: #ff0055;
+    box-shadow: 0 0 15px #ff0055;
+    text-shadow: none;
+}
+
+/* Container Principal */
+.main-container {
+    display: flex;
+    flex: 1;
+    height: calc(100vh - 45px);
+}
+
+/* Barra Lateral */
+.sidebar {
+    width: 200px;
+    background-color: #0a0a0a;
+    border-right: 1px solid #0055ff;
+    padding: 15px 10px;
+}
+
+.sidebar-title {
+    font-size: 12px;
+    color: #0055ff;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 3px #0055ff;
+}
+
+.file-list {
+    list-style: none;
+}
+
+.file-list li {
+    padding: 5px;
+    cursor: pointer;
+    color: #00aa44;
+}
+
+.file-list li:hover, .file-list li.active {
+    color: #00ff66;
+    text-shadow: 0 0 5px #00ff66;
+}
+
+.file-list li.active {
+    background-color: #0a1410;
+    border-left: 3px solid #00ff66;
+}
+
+/* Arquivo com erro destacado em vermelho */
+.file-list li.error-file {
+    color: #ff3333;
+}
+.file-list li.error-file:hover {
+    text-shadow: 0 0 5px #ff3333;
+}
+
+/* Área de Trabalho */
+.editor-area {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    background-color: #050505;
+}
+
+/* Editor de Código */
+.code-editor {
+    display: flex;
+    flex: 2;
+    border-bottom: 1px solid #0055ff;
+}
+
+.line-numbers {
+    width: 40px;
+    background-color: #0a0a0a;
+    color: #0055ff;
+    text-align: right;
+    padding: 15px 10px 0 0;
+    user-select: none;
+    border-right: 1px solid #002266;
+    opacity: 0.7;
+}
+
+.line-numbers span {
+    display: block;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.code-input {
+    flex: 1;
+    background-color: #050505;
+    color: #00ff66;
+    border: none;
+    resize: none;
+    outline: none;
+    padding: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Terminal Inferior */
+.terminal {
+    flex: 1;
+    background-color: #07070a;
+    display: flex;
+    flex-direction: column;
+}
+
+.terminal-header {
+    background-color: #0d0d12;
+    font-size: 11px;
+    color: #0055ff;
+    padding: 5px 15px;
+    border-bottom: 1px solid #0033aa;
+    letter-spacing: 1px;
+}
+
+.terminal-body {
+    padding: 15px;
+    font-size: 13px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+/* Cores de log baseadas em RGB */
+.system-msg { color: #888888; }
+.success-msg { color: #00ff66; text-shadow: 0 0 3px #00ff66;}
+.info-msg { color: #00aaff; text-shadow: 0 0 3px #00aaff;}
+.alert-msg { color: #ff3333; text-shadow: 0 0 3px #ff3333;}
+
+/* Cursor piscando clássico */
+.blink {
+    color: #00ff66;
+    animation: blinker 1s linear infinite;
+}
+
+@keyframes blinker {
+    50% { opacity: 0; }
+}
+</style>
+<body>
+
+    <!-- Topo da IDE -->
+    <header class="ide-header">
+        <div class="logo">TRON_AI_IDE // <span class="rgb-text">RGB_ACTIVE</span></div>
+        <div class="controls">
+            <button class="btn-run">RUN_</button>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <!-- Barra Lateral (Arquivos) -->
+        <aside class="sidebar">
+            <div class="sidebar-title">FILES</div>
+            <ul class="file-list">
+                <li class="active">main.py</li>
+                <li>prompt.txt</li>
+                <li class="error-file">error_log.cfg</li>
+            </ul>
+        </aside>
+
+        <!-- Área de Código e Terminal -->
+        <main class="editor-area">
+            <!-- Editor de Texto -->
+            <div class="code-editor">
+                <div class="line-numbers">
+                    <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+                </div>
+                <textarea class="code-input" spellcheck="false">def iniciar_ia():
+    print("SISTEMA TRON ONLINE...")
+    # Matriz RGB injetada com sucesso.
+
+iniciar_ia()</textarea>
+            </div>
+
+            <!-- Terminal / Output da IA -->
+            <div class="terminal">
+                <div class="terminal-header">AI_OUTPUT_CONSOLE</div>
+                <div class="terminal-body">
+                    <p class="system-msg">[SYS] Inicializando canais RGB...</p>
+                    <p class="success-msg">[OK] Canal VERDE ativo.</p>
+                    <p class="info-msg">[INFO] Canal AZUL sincronizado.</p>
+                    <p class="alert-msg">[WARN] Canal VERMELHO em espera.</p>
+                    <p class="blink">> _</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>
