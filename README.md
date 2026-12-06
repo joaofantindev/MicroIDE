@@ -151,6 +151,13 @@ npm run check
 O script valida o tema TRON, o rebranding, o perfil `~/.microide` e a remoção
 dos plugins opcionais — sem precisar instalar Theia/Electron.
 
+## Documentação
+
+- [`docs/estilo.md`](./docs/estilo.md) — paleta, tipografia e estados do tema TRON RGB.
+- [`docs/arquitetura-arduino-ide.md`](./docs/arquitetura-arduino-ide.md) — onde cada recurso vive no fork e o que pode ser cortado.
+- [`docs/analise-rea.md`](./docs/analise-rea.md) — primeira análise com REA.
+- [`docs/mudancas.md`](./docs/mudancas.md) — diário de commits.
+
 ## Licença e créditos
 
 - Base: [Arduino IDE 2.x](https://github.com/arduino/arduino-ide) — **AGPL-3.0-or-later**.
