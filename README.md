@@ -98,17 +98,22 @@ Os resultados e limitações da análise inicial estão em
 | --- | --- |
 | Definição da ideia e estilo visual | ✅ concluído |
 | Tema TRON RGB aplicado ao editor | ✅ concluído |
-| Rebranding (nome/identidade) | 🚧 em andamento |
+| Rebranding (nome/identidade) | ✅ concluído |
+| Perfil isolado (`~/.microide`) | ✅ concluído |
 | Enxugamento de recursos/plugins | 🚧 em andamento |
 | Build reprodutível | ⏳ pendente |
 | Testes de compilação/upload com placa real | ⏳ pendente |
+
+O histórico detalhado de cada commit está em [`docs/mudancas.md`](./docs/mudancas.md).
 
 ## Roadmap
 
 - [x] Documentar a ideia e o guia de estilo
 - [x] Aplicar a paleta TRON ao tema escuro
 - [x] Renomear a aplicação para MicroIDE
-- [ ] Remover/desativar recursos não essenciais (plugins, language packs, debugger)
+- [x] Isolar o diretório de configuração em `~/.microide`
+- [x] Remover language packs opcionais e o plugin de debug embarcado
+- [ ] Remover/desativar outros recursos não essenciais
 - [ ] Reduzir conjunto de preferências padrão
 - [ ] Gerar build enxuto e medir consumo de memória/CPU
 - [ ] Validar IntelliSense de C++ no fluxo simplificado
