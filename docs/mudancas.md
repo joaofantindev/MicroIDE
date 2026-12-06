@@ -10,6 +10,11 @@ commit direto no repositório correspondente.
 | `docs: adiciona README do projeto MicroIDE` | README com visão, estrutura, estilo, roadmap e licenças. |
 | `docs: registra analise inicial com REA sobre o Arduino IDE` | Primeira execução do REA documentada em `docs/analise-rea.md`. |
 | `docs: adiciona diario de modificacoes` | Este arquivo. |
+| `docs: atualiza status e roadmap do README` | Status e roadmap. |
+| `docs: registra ajuste de frequencia de indices no diario` | Novo item no diário. |
+| `test: adiciona verificacao rapida e sem dependencias do MicroIDE` | `scripts/check-microide.mjs`. |
+| `chore: adiciona package.json raiz com script de verificacao` | `npm run check`. |
+| `docs: documenta a verificacao rapida no README` | Como rodar `npm run check`. |
 
 ## Fork do Arduino IDE (`codigo_fonte_original_ArduinoIDE/arduino-ide/`)
 
