@@ -1,0 +1,11 @@
+{
+  "name": "microide",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MicroIDE - Arduino IDE enxuta com tema TRON RGB, baseada no Arduino IDE 2.x",
+  "type": "module",
+  "scripts": {
+    "check": "node scripts/check-microide.mjs"
+  },
+  "license": "AGPL-3.0-or-later"
+}
