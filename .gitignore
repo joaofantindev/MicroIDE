@@ -1,0 +1,19 @@
+# Dependências e artefatos de build
+node_modules/
+dist/
+out/
+lib/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.idea/
+
+# Cache local
+.opencode/
