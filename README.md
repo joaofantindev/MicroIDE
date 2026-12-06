@@ -141,6 +141,16 @@ yarn start
 > Durante o processo de enxugamento, alguns comandos de build/teste podem
 > divergir do upstream. O estado atual é experimental.
 
+### Verificação rápida (sem dependências)
+
+```bash
+npm run check
+# equivalente a: node scripts/check-microide.mjs
+```
+
+O script valida o tema TRON, o rebranding, o perfil `~/.microide` e a remoção
+dos plugins opcionais — sem precisar instalar Theia/Electron.
+
 ## Licença e créditos
 
 - Base: [Arduino IDE 2.x](https://github.com/arduino/arduino-ide) — **AGPL-3.0-or-later**.
