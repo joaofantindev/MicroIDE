@@ -15,6 +15,11 @@ commit direto no repositório correspondente.
 | `test: adiciona verificacao rapida e sem dependencias do MicroIDE` | `scripts/check-microide.mjs`. |
 | `chore: adiciona package.json raiz com script de verificacao` | `npm run check`. |
 | `docs: documenta a verificacao rapida no README` | Como rodar `npm run check`. |
+| `chore: adiciona licenca AGPL-3.0 do upstream` | `LICENSE`. |
+| `chore: adiciona gitignore raiz do projeto` | `.gitignore`. |
+| `docs: adiciona guia de estilo TRON RGB` | `docs/estilo.md`. |
+| `docs: mapeia recursos do Arduino IDE para guiar o enxugamento` | `docs/arquitetura-arduino-ide.md`. |
+| `docs: adiciona secao de documentacao ao README` | Links dos docs. |
 
 ## Fork do Arduino IDE (`codigo_fonte_original_ArduinoIDE/arduino-ide/`)
 
