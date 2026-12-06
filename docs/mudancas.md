@@ -26,6 +26,8 @@ commit direto no repositório correspondente.
 | `feat: isola perfil de configuracao do MicroIDE em ~/.microide` | Não compartilha perfil com o Arduino IDE original. |
 | `docs: atualiza referencias ao diretorio de configuracao .microide` | Comentários de `clang-format`/`arduino-cli.yaml`. |
 | `docs: documenta o fork MicroIDE e suas mudancas` | `MICROIDE.md` no fork. |
+| `perf: atualiza indices de placas e bibliotecas a cada 7 dias` | Menos polling de rede em segundo plano. |
+| `docs: registra frequencia de atualizacao de indices no fork` | Atualiza a tabela de mudanças do `MICROIDE.md`. |
 
 ## Verificação
 
